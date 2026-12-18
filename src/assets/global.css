@@ -1,0 +1,31 @@
+.noSelect{
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+}
+
+.outlineBlackWhite{
+    -webkit-text-fill-color: white;
+    -webkit-text-stroke: 1px black;
+}
+
+.outlineGrey{
+    -webkit-text-stroke: 1px #888;
+    text-shadow: 1px 1px 3px #888,-1px -1px 3px #888;
+}
+
+.hide-text-scroll *::-webkit-scrollbar {
+    display: none;
+}
+.hide-text-scroll * {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.customScroll::-webkit-scrollbar-thumb {
+    background-image: linear-gradient(180deg, #d0368a 0%, #708ad4 99%);
+    border-radius: 100px;
+}

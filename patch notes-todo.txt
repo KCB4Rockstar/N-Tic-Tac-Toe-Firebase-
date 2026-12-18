@@ -1,0 +1,32 @@
+v1.0 - Bug Fixes
+done?
+
+v1.1
+kick player
+ban player
+leave match
+end game as draw button
+
+v1.2
+spectating buggy (might be done based on 1.0 fixes?)
+	game over isn't updated
+	switching to spectate and back
+
+v1.3
+lock/unlock lobby
+private/public
+replace color
+replace symbol
+
+v1.4
+modals for who's turn
+modals for game states
+
+v1.5
+ability mode
+	power ups
+	score streaks*
+
+//
+how to handle kick/leave during mid game
+how to render kick/leave during and between games-

@@ -1,0 +1,27 @@
+# Serves the built site in the image. App Deployer sets PORT and routes the site's hostname here (TLS is Cloudflare's).
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	# The deploy checks this answers with the version it deployed.
+	handle /healthz {
+		rewrite * /healthz.json
+		header Cache-Control no-store
+		file_server
+	}
+
+	# Hashed build assets never change; everything else is checked each time.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# A single-page app: unknown paths get index.html, and the router takes it from there.
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
