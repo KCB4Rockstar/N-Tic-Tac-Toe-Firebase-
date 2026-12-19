@@ -1,0 +1,42 @@
+{
+  "name": "NTac",
+  "key": "ntac",
+  "description": "N-player tic-tac-toe (Firebase). Static site served by Caddy; the Firebase config comes from FIREBASE_* at container start.",
+  "components": [
+    {
+      "key": "ntac",
+      "name": "NTac site",
+      "kind": "service",
+      "image": "ghcr.io/kcb4rockstar/ntac",
+      "port": 8080,
+      "health": "/healthz",
+      "prefix": "web"
+    }
+  ],
+  "settings": [
+    {
+      "key": "FIREBASE_API_KEY",
+      "description": "From the Firebase console: Project settings → Your apps → the web app’s config"
+    },
+    {
+      "key": "FIREBASE_AUTH_DOMAIN",
+      "description": "From the Firebase console: Project settings → Your apps → the web app’s config"
+    },
+    {
+      "key": "FIREBASE_PROJECT_ID",
+      "description": "From the Firebase console: Project settings → Your apps → the web app’s config"
+    },
+    {
+      "key": "FIREBASE_STORAGE_BUCKET",
+      "description": "From the Firebase console: Project settings → Your apps → the web app’s config"
+    },
+    {
+      "key": "FIREBASE_MESSAGING_SENDER_ID",
+      "description": "From the Firebase console: Project settings → Your apps → the web app’s config"
+    },
+    {
+      "key": "FIREBASE_APP_ID",
+      "description": "From the Firebase console: Project settings → Your apps → the web app’s config"
+    }
+  ]
+}
